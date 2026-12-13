@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Account Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="dashboard">
+        <header class="header">
+            <div>
+                <p class="eyebrow">Personal banking</p>
+                <h1>Good morning</h1>
+            </div>
+            <div class="profile" aria-label="Customer profile">AM</div>
+        </header>
+
+        <section class="balance-card" aria-labelledby="balance-label">
+            <p id="balance-label">Available balance</p>
+            <h2 id="balance">$12,450.00</h2>
+            <p class="account-number">Savings account <span id="account-number">•••• 1002</span></p>
+        </section>
+
+        <section class="actions" aria-label="Account actions">
+            <button type="button" id="deposit-button">
+                <span aria-hidden="true">+</span>
+                Deposit
+            </button>
+            <button type="button" id="withdraw-button">
+                <span aria-hidden="true">−</span>
+                Withdraw
+            </button>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h2>Recent activity</h2>
+                <button type="button" id="clear-button">Clear</button>
+            </div>
+            <ul id="activity-list" aria-live="polite">
+                <li>
+                    <span class="activity-icon">I</span>
+                    <div>
+                        <strong>Interest credited</strong>
+                        <small>Today</small>
+                    </div>
+                    <b class="credit">+$62.25</b>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <dialog id="transaction-dialog">
+        <form id="transaction-form" novalidate>
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow" id="transaction-type">Account transaction</p>
+                    <h2 id="dialog-title">Deposit money</h2>
+                </div>
+                <button type="button" id="close-button" aria-label="Close">&times;</button>
+            </div>
+            <label for="amount">Amount</label>
+            <div class="amount-field">
+                <span>$</span>
+                <input
+                    id="amount"
+                    name="amount"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="0.00"
+                    required
+                >
+            </div>
+            <p id="form-error" class="error" role="alert"></p>
+            <button type="submit" class="submit-button">Confirm</button>
+        </form>
+    </dialog>
+
+    <script>
+        const balanceElement = document.getElementById("balance");
+        const dialog = document.getElementById("transaction-dialog");
+        const form = document.getElementById("transaction-form");
+        const amountInput = document.getElementById("amount");
+        const errorElement = document.getElementById("form-error");
+        const dialogTitle = document.getElementById("dialog-title");
+        const transactionType = document.getElementById("transaction-type");
+        const activityList = document.getElementById("activity-list");
+
+        let balance = 12450;
+        let transactionMode = "deposit";
+
+        const formatMoney = (amount) => amount.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD"
+        });
+
+        const updateBalance = () => {
+            balanceElement.textContent = formatMoney(balance);
+        };
+
+        const openDialog = (mode) => {
+            transactionMode = mode;
+            dialogTitle.textContent = mode === "deposit" ? "Deposit money" : "Withdraw money";
+            transactionType.textContent = mode === "deposit"
+                ? "Add to savings"
+                : "Remove from savings";
+            amountInput.value = "";
+            errorElement.textContent = "";
+            dialog.showModal();
+            amountInput.focus();
+        };
+
+        document.getElementById("deposit-button").addEventListener("click", () => openDialog("deposit"));
+        document.getElementById("withdraw-button").addEventListener("click", () => openDialog("withdraw"));
+        document.getElementById("close-button").addEventListener("click", () => dialog.close());
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const amount = Number(amountInput.value);
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+                errorElement.textContent = "Enter an amount greater than zero.";
+                amountInput.focus();
+                return;
+            }
+
+            if (transactionMode === "withdraw" && amount > balance) {
+                errorElement.textContent = "Insufficient balance for this withdrawal.";
+                amountInput.focus();
+                return;
+            }
+
+            balance += transactionMode === "deposit" ? amount : -amount;
+            updateBalance();
+
+            const item = document.createElement("li");
+            const isDeposit = transactionMode === "deposit";
+            item.innerHTML = `
+                <span class="activity-icon">${isDeposit ? "D" : "W"}</span>
+                <div>
+                    <strong>${isDeposit ? "Money deposited" : "Money withdrawn"}</strong>
+                    <small>Just now</small>
+                </div>
+                <b class="${isDeposit ? "credit" : "debit"}">${isDeposit ? "+" : "-"}${formatMoney(amount)}</b>
+            `;
+            activityList.prepend(item);
+            dialog.close();
+        });
+
+        document.getElementById("clear-button").addEventListener("click", () => {
+            activityList.replaceChildren();
+        });
+
+        updateBalance();
+    </script>
+</body>
+</html>

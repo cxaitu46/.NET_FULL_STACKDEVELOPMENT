@@ -1,0 +1,282 @@
+:root {
+    color: #17231f;
+    font-family: Inter, Arial, sans-serif;
+    background: #edf3ef;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 15% 15%, #dceadf 0, transparent 30%),
+        #edf3ef;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.dashboard {
+    width: min(440px, calc(100% - 32px));
+    margin: 32px 0;
+}
+
+.header,
+.panel-heading,
+.dialog-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header {
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    color: #718078;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.profile {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #1f4d3b;
+    color: #fff;
+    font-weight: 800;
+}
+
+.balance-card {
+    min-height: 190px;
+    padding: 28px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #245c46, #163828);
+    color: #fff;
+    box-shadow: 0 18px 40px rgba(27, 69, 51, 0.22);
+}
+
+.balance-card > p:first-child {
+    color: #c7d9cf;
+}
+
+.balance-card h2 {
+    margin: 20px 0 28px;
+    font-size: clamp(38px, 10vw, 52px);
+    letter-spacing: -0.04em;
+}
+
+.account-number {
+    margin: 0;
+    color: #dce7e0;
+    font-size: 14px;
+}
+
+.account-number span {
+    float: right;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.actions button {
+    height: 64px;
+    border: 0;
+    border-radius: 16px;
+    background: #fff;
+    color: #28533f;
+    box-shadow: 0 8px 24px rgba(38, 63, 51, 0.08);
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.actions button span {
+    display: inline-grid;
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    place-items: center;
+    border-radius: 50%;
+    background: #dfeee5;
+}
+
+.panel {
+    padding: 22px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(38, 63, 51, 0.08);
+}
+
+.panel-heading {
+    margin-bottom: 12px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.panel-heading button {
+    border: 0;
+    background: transparent;
+    color: #718078;
+    cursor: pointer;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    display: grid;
+    grid-template-columns: 42px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 62px;
+    border-top: 1px solid #edf1ee;
+}
+
+li:first-child {
+    border-top: 0;
+}
+
+.activity-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #edf5f0;
+    color: #28533f;
+    font-weight: 800;
+}
+
+li div {
+    display: grid;
+    gap: 4px;
+}
+
+li small {
+    color: #8b9891;
+}
+
+.credit {
+    color: #2c7a52;
+}
+
+.debit {
+    color: #a64b43;
+}
+
+dialog {
+    width: min(400px, calc(100% - 32px));
+    border: 0;
+    border-radius: 22px;
+    padding: 0;
+    box-shadow: 0 24px 70px rgba(19, 49, 36, 0.28);
+}
+
+dialog::backdrop {
+    background: rgba(17, 38, 29, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+form {
+    padding: 24px;
+}
+
+.dialog-heading h2 {
+    margin: 0;
+}
+
+.dialog-heading button {
+    border: 0;
+    background: #edf3ef;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+form > label {
+    display: block;
+    margin: 24px 0 8px;
+    font-weight: 700;
+}
+
+.amount-field {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #cedbd4;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.amount-field span {
+    padding-left: 16px;
+    color: #718078;
+}
+
+.amount-field input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    padding: 0 16px 0 8px;
+    font-size: 20px;
+}
+
+.amount-field:focus-within {
+    border-color: #28704f;
+    box-shadow: 0 0 0 3px rgba(40, 112, 79, 0.12);
+}
+
+.error {
+    min-height: 20px;
+    margin: 8px 0;
+    color: #b13e35;
+    font-size: 14px;
+}
+
+.submit-button {
+    width: 100%;
+    height: 52px;
+    border: 0;
+    border-radius: 12px;
+    background: #245c46;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 800;
+}
