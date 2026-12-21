@@ -1,0 +1,31 @@
+<section>
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div>
+      <p class="text-uppercase text-primary fw-bold small mb-1">Patient services</p>
+      <h1 class="h2 fw-bold mb-1">Appointments</h1>
+      <p class="text-secondary mb-0">Book a visit or manage your upcoming appointments.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-secondary" type="button" (click)="clearAppointmentForm()">
+        Clear Appointment Form
+      </button>
+      <button class="btn btn-outline-primary" type="button" (click)="focusPatientName()">
+        Focus Patient Name
+      </button>
+    </div>
+  </div>
+
+  <app-appointment-summary [appointments]="appointments" />
+
+  <div class="row g-4 mt-1 align-items-start">
+    <div class="col-12 col-xl-5">
+      <app-appointment-form (appointmentBooked)="addAppointment($event)" />
+    </div>
+    <div class="col-12 col-xl-7">
+      <app-appointment-list
+        [appointments]="appointments"
+        (appointmentCancelled)="cancelAppointment($event)"
+      />
+    </div>
+  </div>
+</section>

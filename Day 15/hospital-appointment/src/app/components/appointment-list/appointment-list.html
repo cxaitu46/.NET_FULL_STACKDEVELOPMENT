@@ -1,0 +1,53 @@
+<section class="card section-card">
+  <div class="card-body p-4">
+    <div class="d-flex flex-column flex-sm-row justify-content-between gap-3 mb-4">
+      <div>
+        <p class="text-uppercase text-primary fw-bold small mb-1">Your schedule</p>
+        <h2 class="h4 fw-bold mb-0">Appointments</h2>
+      </div>
+      <span class="badge rounded-pill text-bg-light align-self-start">
+        {{ filteredAppointments.length }} shown
+      </span>
+    </div>
+
+    <div class="row g-2 mb-4">
+      <div class="col-md-7">
+        <label class="visually-hidden" for="appointment-search">Search by patient name</label>
+        <input
+          [(ngModel)]="searchTerm"
+          class="form-control"
+          id="appointment-search"
+          name="appointmentSearch"
+          placeholder="Search patient name"
+          type="search"
+        />
+      </div>
+      <div class="col-md-5">
+        <label class="visually-hidden" for="appointment-department">Filter by department</label>
+        <select
+          [(ngModel)]="selectedDepartment"
+          class="form-select"
+          id="appointment-department"
+          name="appointmentDepartment"
+        >
+          <option value="All">All departments</option>
+          <option *ngFor="let department of departments" [value]="department">
+            {{ department }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div *ngIf="filteredAppointments.length; else emptyState" class="d-grid gap-3">
+      <app-appointment-card
+        *ngFor="let appointment of filteredAppointments; trackBy: trackAppointment"
+        [appointment]="appointment"
+        (cancelled)="appointmentCancelled.emit($event)"
+      />
+    </div>
+
+    <ng-template #emptyState>
+      <div class="alert alert-info mb-0" role="status">No Appointments Found</div>
+    </ng-template>
+  </div>
+</section>

@@ -1,0 +1,269 @@
+<section class="card section-card">
+  <div class="card-body p-4">
+    <div class="mb-4">
+      <p class="text-uppercase text-primary fw-bold small mb-1">New visit</p>
+      <h2 class="h4 fw-bold mb-1">Book an appointment</h2>
+      <p class="small text-secondary mb-0">
+        Patient preview: <strong>{{ model.patientName || 'Your name will appear here' }}</strong>
+      </p>
+    </div>
+
+    <form #appointmentForm="ngForm" (ngSubmit)="submitAppointment(appointmentForm)" novalidate>
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label" for="patientName"
+            >Patient name <span class="required-mark">*</span></label
+          >
+          <input
+            #patientNameInput
+            #patientName="ngModel"
+            [(ngModel)]="model.patientName"
+            [class.is-invalid]="patientName.invalid && patientName.touched"
+            class="form-control"
+            id="patientName"
+            minlength="3"
+            name="patientName"
+            placeholder="Enter your full name"
+            required
+            type="text"
+          />
+          <div *ngIf="patientName.invalid && patientName.touched" class="invalid-feedback">
+            <span *ngIf="patientName.errors?.['required']">Patient name is required.</span>
+            <span *ngIf="patientName.errors?.['minlength']">Enter at least 3 characters.</span>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="email">Email <span class="required-mark">*</span></label>
+          <input
+            #email="ngModel"
+            [(ngModel)]="model.email"
+            [class.is-invalid]="email.invalid && email.touched"
+            class="form-control"
+            id="email"
+            name="email"
+            placeholder="name@example.com"
+            required
+            type="email"
+            email
+          />
+          <div *ngIf="email.invalid && email.touched" class="invalid-feedback">
+            <span *ngIf="email.errors?.['required']">Email is required.</span>
+            <span *ngIf="email.errors?.['email']">Enter a valid email address.</span>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="phone"
+            >Phone number <span class="required-mark">*</span></label
+          >
+          <input
+            #phone="ngModel"
+            [(ngModel)]="model.phone"
+            [class.is-invalid]="phone.invalid && phone.touched"
+            class="form-control"
+            id="phone"
+            maxlength="10"
+            name="phone"
+            pattern="[0-9]{10}"
+            placeholder="10-digit number"
+            required
+            type="tel"
+          />
+          <div *ngIf="phone.invalid && phone.touched" class="invalid-feedback">
+            <span *ngIf="phone.errors?.['required']">Phone number is required.</span>
+            <span *ngIf="phone.errors?.['pattern']">Enter exactly 10 digits.</span>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="age">Age <span class="required-mark">*</span></label>
+          <input
+            #age="ngModel"
+            [(ngModel)]="model.age"
+            [class.is-invalid]="age.invalid && age.touched"
+            class="form-control"
+            id="age"
+            max="120"
+            min="1"
+            name="age"
+            required
+            type="number"
+          />
+          <div *ngIf="age.invalid && age.touched" class="invalid-feedback">
+            <span *ngIf="age.errors?.['required']">Age is required.</span>
+            <span *ngIf="age.errors?.['min'] || age.errors?.['max']"
+              >Age must be between 1 and 120.</span
+            >
+          </div>
+        </div>
+
+        <fieldset class="col-md-6">
+          <legend class="form-label fs-6">Gender <span class="required-mark">*</span></legend>
+          <div class="d-flex flex-wrap gap-3">
+            <div *ngFor="let gender of genders" class="form-check">
+              <input
+                [(ngModel)]="model.gender"
+                (blur)="genderTouched = true"
+                class="form-check-input"
+                [id]="'gender-' + gender"
+                [value]="gender"
+                name="gender"
+                required
+                type="radio"
+              />
+              <label class="form-check-label" [for]="'gender-' + gender">{{ gender }}</label>
+            </div>
+          </div>
+          <div *ngIf="genderTouched && !model.gender" class="small text-danger mt-1">
+            Please select a gender.
+          </div>
+        </fieldset>
+
+        <div class="col-md-6">
+          <label class="form-label" for="department"
+            >Department <span class="required-mark">*</span></label
+          >
+          <select
+            #department="ngModel"
+            [(ngModel)]="model.department"
+            (ngModelChange)="onDepartmentChange()"
+            [class.is-invalid]="department.invalid && department.touched"
+            class="form-select"
+            id="department"
+            name="department"
+            required
+          >
+            <option [ngValue]="undefined" disabled>Select a department</option>
+            <option *ngFor="let item of departments" [ngValue]="item">{{ item }}</option>
+          </select>
+          <div *ngIf="department.invalid && department.touched" class="invalid-feedback">
+            Choose a department.
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="doctor">Doctor <span class="required-mark">*</span></label>
+          <select
+            #doctor="ngModel"
+            [(ngModel)]="model.doctorName"
+            [class.is-invalid]="doctor.invalid && doctor.touched"
+            [disabled]="!model.department"
+            class="form-select"
+            id="doctor"
+            name="doctor"
+            required
+          >
+            <option value="" disabled>Select a doctor</option>
+            <option
+              *ngFor="
+                let doctorName of model.department ? doctorsByDepartment[model.department] : []
+              "
+              [value]="doctorName"
+            >
+              {{ doctorName }}
+            </option>
+          </select>
+          <div *ngIf="doctor.invalid && doctor.touched" class="invalid-feedback">
+            Choose a doctor.
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="appointmentDate"
+            >Appointment date <span class="required-mark">*</span></label
+          >
+          <input
+            #appointmentDate="ngModel"
+            [(ngModel)]="model.appointmentDate"
+            [class.is-invalid]="appointmentDate.invalid && appointmentDate.touched"
+            [min]="today"
+            class="form-control"
+            id="appointmentDate"
+            name="appointmentDate"
+            required
+            type="date"
+          />
+          <div *ngIf="appointmentDate.invalid && appointmentDate.touched" class="invalid-feedback">
+            <span *ngIf="appointmentDate.errors?.['required']">Choose an appointment date.</span>
+            <span *ngIf="appointmentDate.errors?.['min']"
+              >The appointment date cannot be in the past.</span
+            >
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="appointmentTime"
+            >Appointment time <span class="required-mark">*</span></label
+          >
+          <input
+            #appointmentTime="ngModel"
+            [(ngModel)]="model.appointmentTime"
+            [class.is-invalid]="appointmentTime.invalid && appointmentTime.touched"
+            class="form-control"
+            id="appointmentTime"
+            name="appointmentTime"
+            required
+            type="time"
+          />
+          <div *ngIf="appointmentTime.invalid && appointmentTime.touched" class="invalid-feedback">
+            Choose an appointment time.
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label" for="reason"
+            >Reason for visit <span class="required-mark">*</span></label
+          >
+          <textarea
+            #reason="ngModel"
+            [(ngModel)]="model.reason"
+            [class.is-invalid]="reason.invalid && reason.touched"
+            class="form-control"
+            id="reason"
+            minlength="10"
+            name="reason"
+            placeholder="Briefly tell us how we can help"
+            required
+            rows="3"
+          ></textarea>
+          <div *ngIf="reason.invalid && reason.touched" class="invalid-feedback">
+            <span *ngIf="reason.errors?.['required']">Reason for visit is required.</span>
+            <span *ngIf="reason.errors?.['minlength']">Please enter at least 10 characters.</span>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="form-check">
+            <input
+              #terms="ngModel"
+              [(ngModel)]="model.termsAccepted"
+              [class.is-invalid]="terms.invalid && terms.touched"
+              class="form-check-input"
+              id="terms"
+              name="terms"
+              required
+              type="checkbox"
+            />
+            <label class="form-check-label" for="terms">
+              I agree to the appointment terms and privacy notice.
+              <span class="required-mark">*</span>
+            </label>
+            <div *ngIf="terms.invalid && terms.touched" class="small text-danger">
+              Please accept the terms to continue.
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+          <button class="btn btn-primary" type="submit" [disabled]="appointmentForm.invalid">
+            Submit Appointment
+          </button>
+          <button class="btn btn-outline-secondary" type="button" (click)="resetAppointmentForm()">
+            Reset
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

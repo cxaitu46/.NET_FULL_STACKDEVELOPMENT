@@ -1,0 +1,47 @@
+body {
+  min-width: 320px;
+  background: #f3f7fa;
+  color: #233447;
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+.page-shell {
+  min-height: calc(100vh - 13rem);
+}
+
+.section-card {
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: 0 0.4rem 1.5rem rgb(18 55 82 / 8%);
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.required-mark {
+  color: #b02a37;
+}
+
+.hospital-accent {
+  color: #087f8c;
+}
+
+.hero-panel {
+  background: linear-gradient(130deg, #e1f3f4 0%, #f8fbff 62%, #e8f0fc 100%);
+  border-radius: 1.5rem;
+}
+
+.hospital-illustration {
+  max-height: 23rem;
+  width: 100%;
+}
+
+@media (max-width: 575.98px) {
+  .page-shell {
+    min-height: calc(100vh - 16rem);
+  }
+}
