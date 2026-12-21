@@ -1,0 +1,10 @@
+th {
+  color: #516174;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.table td {
+  min-width: 115px;
+}

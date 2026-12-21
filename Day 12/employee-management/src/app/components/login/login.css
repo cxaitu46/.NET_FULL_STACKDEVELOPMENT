@@ -1,0 +1,12 @@
+.login-panel {
+  width: min(100%, 480px);
+  margin: 2.5rem auto;
+}
+
+.demo-credentials {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,48 @@
+<section *ngIf="employee() as currentEmployee; else noProfile">
+  <p class="text-uppercase text-primary fw-semibold small mb-1">Employee Portal</p>
+  <h1 class="h2 mb-1">Welcome, {{ currentEmployee.name }}</h1>
+  <p class="text-secondary mb-4">Here is your profile and current task list.</p>
+
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="h5">Your Profile</h2>
+      <dl class="row mb-0">
+        <dt class="col-sm-3">Employee ID</dt>
+        <dd class="col-sm-9">{{ currentEmployee.id }}</dd>
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">{{ currentEmployee.email }}</dd>
+        <dt class="col-sm-3">Department</dt>
+        <dd class="col-sm-9">{{ currentEmployee.department }}</dd>
+        <dt class="col-sm-3">Job title</dt>
+        <dd class="col-sm-9 mb-0">{{ currentEmployee.jobTitle }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3">
+      <h2 class="h5 mb-0">Assigned Tasks</h2>
+    </div>
+    <ul class="list-group list-group-flush">
+      <li
+        *ngFor="let task of currentEmployee.tasks"
+        class="list-group-item d-flex justify-content-between align-items-center gap-3 py-3"
+      >
+        <span>{{ task.title }}</span>
+        <span [ngSwitch]="task.status">
+          <span *ngSwitchCase="'Pending'" class="badge text-bg-warning">Pending</span>
+          <span *ngSwitchCase="'In Progress'" class="badge text-bg-primary">In Progress</span>
+          <span *ngSwitchCase="'Completed'" class="badge text-bg-success">Completed</span>
+          <span *ngSwitchDefault class="badge text-bg-secondary">Unknown</span>
+        </span>
+      </li>
+      <li *ngIf="currentEmployee.tasks.length === 0" class="list-group-item text-secondary py-3">
+        You have no assigned tasks.
+      </li>
+    </ul>
+  </div>
+</section>
+
+<ng-template #noProfile>
+  <div class="alert alert-warning">No employee profile is available for this account.</div>
+</ng-template>

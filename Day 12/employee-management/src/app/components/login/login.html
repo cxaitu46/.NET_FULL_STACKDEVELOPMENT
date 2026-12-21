@@ -1,0 +1,50 @@
+<section class="login-panel">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      <p class="text-uppercase text-primary fw-semibold small mb-2">Northstar People</p>
+      <h1 class="h3 mb-2">Sign in to your account</h1>
+      <p class="text-secondary mb-4">Use your assigned role credentials to continue.</p>
+
+      <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+        {{ errorMessage }}
+      </div>
+
+      <form #loginForm="ngForm" (ngSubmit)="login()">
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input
+            [(ngModel)]="email"
+            class="form-control"
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+            email
+          />
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="password">Password</label>
+          <input
+            [(ngModel)]="password"
+            class="form-control"
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <button class="btn btn-primary w-100" type="submit" [disabled]="loginForm.invalid">
+          Login
+        </button>
+      </form>
+
+      <div class="demo-credentials mt-4">
+        <p class="fw-semibold mb-1">Practice credentials</p>
+        <p class="mb-1">Admin: admin@gmail.com / Admin&#64;123</p>
+        <p class="mb-0">Employee: employee@gmail.com / Employee&#64;123</p>
+      </div>
+    </div>
+  </div>
+</section>
