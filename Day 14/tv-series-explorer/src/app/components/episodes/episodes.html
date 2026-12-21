@@ -1,0 +1,63 @@
+<section>
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <p class="text-uppercase text-primary fw-semibold small mb-1">Episode guide</p>
+      <h1 class="h2 fw-bold mb-0">Episodes</h1>
+    </div>
+    <label class="season-filter">
+      <span class="form-label mb-1">Filter by season</span>
+      <select [(ngModel)]="selectedSeason" class="form-select">
+        <option [ngValue]="'All'">All seasons</option>
+        <option *ngFor="let season of seasons" [ngValue]="season">Season {{ season }}</option>
+      </select>
+    </label>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center py-5" role="status">
+    <div class="spinner-border text-primary" aria-hidden="true"></div>
+    <p class="mt-2 text-secondary">Loading episodes…</p>
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && !errorMessage && filteredEpisodes.length" class="row g-4">
+    <article
+      *ngFor="let episode of filteredEpisodes; trackBy: trackEpisode"
+      class="col-12 col-sm-6 col-lg-4"
+    >
+      <div class="card episode-card h-100 shadow-sm">
+        <img
+          class="card-img-top episode-image"
+          [src]="episode.image?.medium || fallbackImage"
+          [alt]="episode.name + ' episode still'"
+        />
+        <div class="card-body">
+          <p class="small text-primary fw-semibold mb-1">
+            Season {{ episode.season }} · Episode {{ episode.number ?? 'Special' }}
+          </p>
+          <h2 class="h5 card-title">{{ episode.name }}</h2>
+          <p class="small text-secondary">
+            {{ episode.runtime | runtimeFormat }} ·
+            {{
+              episode.airdate
+                ? (episode.airdate | date: 'dd-MM-yyyy' : 'UTC')
+                : 'Air date unavailable'
+            }}
+          </p>
+          <p class="card-text">{{ episode.summary | shortDescription: 180 }}</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div
+    *ngIf="!isLoading && !errorMessage && filteredEpisodes.length === 0"
+    class="alert alert-info"
+    role="status"
+  >
+    No episodes found for this season.
+  </div>
+
+  <a class="btn btn-outline-primary mt-4" [routerLink]="['/shows', showId]">
+    Back to Show Details
+  </a>
+</section>

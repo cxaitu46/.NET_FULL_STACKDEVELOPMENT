@@ -1,0 +1,17 @@
+.hero {
+  max-width: 860px;
+  margin: 3rem auto;
+}
+
+.hero h1 {
+  color: #172b4d;
+}
+
+.eyebrow {
+  color: #0d6efd;
+  letter-spacing: 0.12em;
+}
+
+.hero .lead {
+  max-width: 680px;
+}

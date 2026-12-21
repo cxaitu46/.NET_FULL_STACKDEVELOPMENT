@@ -1,0 +1,112 @@
+<section>
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <p class="eyebrow text-uppercase fw-semibold mb-1">Discover your next favorite</p>
+      <h1 class="h2 fw-bold mb-1">TV Shows</h1>
+      <p class="text-secondary mb-0">Search and filter live listings from TVmaze.</p>
+    </div>
+    <form class="search-form d-flex gap-2" (ngSubmit)="search()">
+      <label class="visually-hidden" for="show-search">Search shows</label>
+      <input
+        [(ngModel)]="searchTerm"
+        class="form-control"
+        id="show-search"
+        name="search"
+        placeholder="Search TV shows"
+        type="search"
+      />
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </div>
+
+  <div class="filters row g-2 mb-4">
+    <div class="col-6 col-lg">
+      <label class="visually-hidden" for="language-filter">Language</label>
+      <select
+        [(ngModel)]="selectedLanguage"
+        (ngModelChange)="applyFilters()"
+        class="form-select"
+        id="language-filter"
+      >
+        <option value="All">All languages</option>
+        <option *ngFor="let language of languages" [value]="language">{{ language }}</option>
+      </select>
+    </div>
+    <div class="col-6 col-lg">
+      <label class="visually-hidden" for="genre-filter">Genre</label>
+      <select
+        [(ngModel)]="selectedGenre"
+        (ngModelChange)="applyFilters()"
+        class="form-select"
+        id="genre-filter"
+      >
+        <option value="All">All genres</option>
+        <option *ngFor="let genre of genres" [value]="genre">{{ genre }}</option>
+      </select>
+    </div>
+    <div class="col-6 col-lg">
+      <label class="visually-hidden" for="rating-filter">Rating</label>
+      <select
+        [(ngModel)]="selectedRating"
+        (ngModelChange)="applyFilters()"
+        class="form-select"
+        id="rating-filter"
+      >
+        <option value="All">All ratings</option>
+        <option value="7+">7 and above</option>
+        <option value="8+">8 and above</option>
+        <option value="9+">9 and above</option>
+      </select>
+    </div>
+    <div class="col-6 col-lg">
+      <label class="visually-hidden" for="status-filter">Status</label>
+      <select
+        [(ngModel)]="selectedStatus"
+        (ngModelChange)="applyFilters()"
+        class="form-select"
+        id="status-filter"
+      >
+        <option value="All">All statuses</option>
+        <option value="Running">Running</option>
+        <option value="Ended">Ended</option>
+        <option value="To Be Determined">To Be Determined</option>
+        <option value="In Development">In Development</option>
+      </select>
+    </div>
+    <div class="col-12 col-lg-auto">
+      <button class="btn btn-outline-secondary w-100" type="button" (click)="resetFilters()">
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state text-center py-5" role="status">
+    <div class="spinner-border text-primary" aria-hidden="true"></div>
+    <p class="mt-2 mb-0 text-secondary">Loading TV shows…</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+    <button
+      class="btn btn-sm btn-outline-danger ms-2"
+      type="button"
+      (click)="searchTerm ? search() : loadShows()"
+    >
+      Retry
+    </button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && shows.length" class="row g-4">
+    <div *ngFor="let show of shows; trackBy: trackShow" class="col-12 col-sm-6 col-lg-4 col-xl-3">
+      <app-show-card [show]="show" />
+    </div>
+  </div>
+
+  <div
+    *ngIf="!isLoading && !errorMessage && shows.length === 0"
+    class="alert alert-info text-center py-4"
+    role="status"
+  >
+    No Shows Found
+  </div>
+</section>

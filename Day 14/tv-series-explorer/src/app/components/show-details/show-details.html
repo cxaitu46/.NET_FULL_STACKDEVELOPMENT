@@ -1,0 +1,71 @@
+<div *ngIf="isLoading" class="text-center py-5" role="status">
+  <div class="spinner-border text-primary" aria-hidden="true"></div>
+  <p class="mt-2 text-secondary">Loading show details…</p>
+</div>
+
+<div *ngIf="errorMessage" class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+
+<article *ngIf="show as currentShow" class="show-detail card border-0 shadow-sm">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img
+        class="detail-image img-fluid rounded-start"
+        [src]="currentShow.image?.original || currentShow.image?.medium || fallbackImage"
+        [alt]="currentShow.name + ' poster'"
+      />
+    </div>
+    <div class="col-md-8">
+      <div class="card-body p-4">
+        <p class="text-uppercase text-primary fw-semibold small mb-1">TV Series</p>
+        <h1 class="h2 card-title">{{ currentShow.name }}</h1>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge text-bg-primary">{{ currentShow.status | showStatus }}</span>
+          <span class="badge text-bg-light border">{{
+            currentShow.language || 'Language unavailable'
+          }}</span>
+          <span class="badge text-bg-light border">{{ currentShow.genres | genreFormat }}</span>
+        </div>
+
+        <div class="summary" [innerHTML]="currentShow.summary || 'Description unavailable.'"></div>
+
+        <dl class="row small mt-4">
+          <dt class="col-sm-4">Rating</dt>
+          <dd class="col-sm-8">
+            {{
+              currentShow.rating?.average == null
+                ? 'Not Rated'
+                : (currentShow.rating?.average | number: '1.1-1')
+            }}
+            · {{ currentShow.rating?.average | ratingStatus }}
+          </dd>
+          <dt class="col-sm-4">Runtime</dt>
+          <dd class="col-sm-8">{{ currentShow.runtime | runtimeFormat }}</dd>
+          <dt class="col-sm-4">Premiered</dt>
+          <dd class="col-sm-8">
+            {{
+              currentShow.premiered
+                ? (currentShow.premiered | date: 'dd-MM-yyyy' : 'UTC')
+                : 'Not available'
+            }}
+          </dd>
+          <dt class="col-sm-4">Official website</dt>
+          <dd class="col-sm-8">
+            <a
+              *ngIf="currentShow.officialSite; else noWebsite"
+              [href]="currentShow.officialSite"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit website
+            </a>
+            <ng-template #noWebsite>Not available</ng-template>
+          </dd>
+        </dl>
+
+        <a class="btn btn-primary" [routerLink]="['/shows', currentShow.id, 'episodes']">
+          View Episodes
+        </a>
+      </div>
+    </div>
+  </div>
+</article>

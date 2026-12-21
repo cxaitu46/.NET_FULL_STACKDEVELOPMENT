@@ -1,0 +1,13 @@
+.season-filter {
+  width: min(100%, 220px);
+}
+
+.episode-card {
+  overflow: hidden;
+}
+
+.episode-image {
+  height: 210px;
+  object-fit: cover;
+  background: #e9ecef;
+}
