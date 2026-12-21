@@ -1,0 +1,63 @@
+<section>
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <p class="eyebrow mb-1">YOUR NEXT MOVIE NIGHT</p>
+      <h1 class="display-6 fw-bold mb-1">Now Playing</h1>
+      <p class="text-secondary mb-0">Pick a film, choose a showtime, and book your seat.</p>
+    </div>
+    <div class="filter-panel d-flex flex-wrap gap-2">
+      <label class="visually-hidden" for="language-filter">Filter by language</label>
+      <select
+        [(ngModel)]="selectedLanguage"
+        class="form-select"
+        id="language-filter"
+        aria-label="Filter by language"
+      >
+        <option value="All">All languages</option>
+        <option *ngFor="let language of movieService.languages" [value]="language">
+          {{ language }}
+        </option>
+      </select>
+
+      <label class="visually-hidden" for="status-filter">Filter by status</label>
+      <select
+        [(ngModel)]="selectedStatus"
+        class="form-select"
+        id="status-filter"
+        aria-label="Filter by status"
+      >
+        <option value="All">All statuses</option>
+        <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="bookingMessage" class="alert alert-info alert-dismissible" role="status">
+    {{ bookingMessage }}
+    <button
+      class="btn-close"
+      type="button"
+      aria-label="Dismiss booking message"
+      (click)="bookingMessage = ''"
+    ></button>
+  </div>
+
+  <div *ngIf="filteredMovies.length; else noMovies" class="row g-4">
+    <div *ngFor="let movie of filteredMovies" class="col-12 col-sm-6 col-xl-3">
+      <app-movie-card
+        [movie]="movie"
+        (bookingRequested)="bookMovie($event)"
+        (inspectionRequested)="inspectMovie($event)"
+      />
+    </div>
+  </div>
+
+  <ng-template #noMovies>
+    <div class="alert alert-warning text-center py-4" role="status">No Movies Found</div>
+  </ng-template>
+
+  <details *ngIf="selectedMovie as selected" class="debug-panel mt-4">
+    <summary class="fw-semibold">Selected movie information (debug)</summary>
+    <pre class="mb-0 mt-3">{{ selected | json }}</pre>
+  </details>
+</section>

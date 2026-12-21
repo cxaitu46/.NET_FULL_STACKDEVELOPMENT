@@ -1,0 +1,28 @@
+.eyebrow {
+  color: #b02a37;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+.filter-panel {
+  width: min(100%, 440px);
+}
+
+.filter-panel .form-select {
+  flex: 1 1 180px;
+}
+
+.debug-panel {
+  padding: 1rem 1.25rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.debug-panel pre {
+  max-height: 260px;
+  overflow: auto;
+  color: #495057;
+  font-size: 0.8rem;
+}

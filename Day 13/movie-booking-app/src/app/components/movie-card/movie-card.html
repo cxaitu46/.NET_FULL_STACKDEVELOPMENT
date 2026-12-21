@@ -1,0 +1,121 @@
+<article
+  appMovieHighlight
+  [appTrendingMovie]="movie.rating"
+  class="card movie-card h-100 shadow-sm"
+>
+  <div class="poster-wrap">
+    <img class="card-img-top poster" [src]="movie.poster" [alt]="movie.name + ' movie poster'" />
+    <span
+      class="badge status-badge"
+      [ngClass]="{
+        'bg-success': movie.status === 'Now Showing',
+        'bg-warning text-dark': movie.status === 'Coming Soon',
+        'bg-danger': movie.status === 'Housefull',
+      }"
+      >{{ movie.status }}</span
+    >
+    <span *ngIf="movie.rating >= 8.5" class="badge bg-dark trending-badge">Trending</span>
+  </div>
+
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-start gap-2">
+      <h2 class="h5 card-title mb-2">{{ movie.name | uppercase }}</h2>
+      <span class="rating" [ngStyle]="{ color: ratingColor }">
+        ★ {{ movie.rating | number: '1.1-1' }}
+      </span>
+    </div>
+
+    <p class="text-secondary small mb-2">
+      {{ movie.language | lowercase }} · {{ movie.genre | titlecase }} ·
+      {{ movie.durationMinutes }} min
+    </p>
+    <p class="small description mb-3">
+      {{ movie.description | slice: 0 : 100 }}<span *ngIf="movie.description.length > 100">…</span>
+    </p>
+
+    <dl class="movie-facts small mb-3">
+      <div>
+        <dt>Release</dt>
+        <dd>{{ movie.releaseDate | date: 'dd-MM-yyyy' : 'UTC' }}</dd>
+      </div>
+      <div>
+        <dt>Ticket</dt>
+        <dd>
+          <span
+            [ngStyle]="{ color: movie.discountPercentage > 0 ? '#198754' : '#212529' }"
+            [class.text-decoration-line-through]="movie.discountPercentage > 0"
+            >{{ movie.ticketPrice | currency: 'INR' : 'symbol' : '1.0-0' }}</span
+          >
+          <span *ngIf="movie.discountPercentage > 0" class="fw-semibold text-success ms-1">
+            {{ discountedPrice | currency: 'INR' : 'symbol' : '1.0-0' }}
+          </span>
+        </dd>
+      </div>
+      <div>
+        <dt>Discount</dt>
+        <dd>{{ movie.discountPercentage / 100 | percent }}</dd>
+      </div>
+    </dl>
+
+    <div class="mb-3">
+      <div class="d-flex justify-content-between small mb-1">
+        <span>Seats available</span>
+        <span>{{ movie.availableSeats }} / {{ movie.totalSeats }}</span>
+      </div>
+      <div
+        class="progress"
+        role="progressbar"
+        [attr.aria-label]="'Available seats for ' + movie.name"
+        [attr.aria-valuenow]="movie.availableSeats"
+        [attr.aria-valuemin]="0"
+        [attr.aria-valuemax]="movie.totalSeats"
+      >
+        <div
+          class="progress-bar"
+          [class.bg-danger]="movie.availableSeats === 0"
+          [style.width.%]="(movie.availableSeats / movie.totalSeats) * 100"
+        ></div>
+      </div>
+    </div>
+
+    <div class="showtimes mb-3">
+      <span class="small fw-semibold me-2">Showtimes:</span>
+      <span *ngFor="let timing of movie.showTimings" class="badge text-bg-light border me-1 mb-1">
+        {{ timing }}
+      </span>
+    </div>
+
+    <div [ngSwitch]="movie.status" class="status-message small mb-3">
+      <span *ngSwitchCase="'Now Showing'" class="text-success fw-semibold">Book Your Tickets</span>
+      <span *ngSwitchCase="'Coming Soon'" class="text-warning-emphasis fw-semibold"
+        >Releasing Soon</span
+      >
+      <span *ngSwitchCase="'Housefull'" class="text-danger fw-semibold">Tickets Unavailable</span>
+    </div>
+
+    <div *ngIf="movie.availableSeats === 0" class="alert alert-danger py-2 small mb-3">
+      Sold Out
+    </div>
+    <div *ngIf="movie.status === 'Coming Soon'" class="alert alert-warning py-2 small mb-3">
+      Advance Booking Not Started
+    </div>
+
+    <div class="mt-auto d-flex gap-2">
+      <button
+        *ngIf="movie.status === 'Now Showing' && movie.availableSeats > 0"
+        class="btn btn-danger flex-grow-1"
+        type="button"
+        (click)="bookingRequested.emit(movie.id)"
+      >
+        Book Now
+      </button>
+      <button
+        class="btn btn-outline-secondary"
+        type="button"
+        (click)="inspectionRequested.emit(movie)"
+      >
+        Inspect
+      </button>
+    </div>
+  </div>
+</article>
