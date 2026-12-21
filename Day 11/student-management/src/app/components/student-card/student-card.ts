@@ -1,0 +1,13 @@
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Student } from '../../models/student';
+
+@Component({
+  imports: [RouterLink],
+  selector: 'app-student-card',
+  styleUrl: './student-card.css',
+  templateUrl: './student-card.html',
+})
+export class StudentCard {
+  readonly student = input.required<Student>();
+}

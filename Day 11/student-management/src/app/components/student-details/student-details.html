@@ -1,0 +1,34 @@
+@if (student(); as currentStudent) {
+  <article class="student-profile">
+    <img [src]="currentStudent.profileImage" [alt]="'Portrait of ' + currentStudent.name" />
+    <div>
+      <p class="eyebrow">STUDENT PROFILE</p>
+      <h1>{{ currentStudent.name }}</h1>
+      <dl>
+        <div>
+          <dt>Roll number</dt>
+          <dd>{{ currentStudent.id }}</dd>
+        </div>
+        <div>
+          <dt>Department</dt>
+          <dd>{{ currentStudent.department }}</dd>
+        </div>
+        <div>
+          <dt>Year</dt>
+          <dd>{{ currentStudent.year }}</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>{{ currentStudent.email }}</dd>
+        </div>
+      </dl>
+      <a routerLink="/students">Back to students</a>
+    </div>
+  </article>
+} @else {
+  <section class="not-found">
+    <h1>Student not found</h1>
+    <p>There is no student record for this ID.</p>
+    <a routerLink="/students">Back to students</a>
+  </section>
+}

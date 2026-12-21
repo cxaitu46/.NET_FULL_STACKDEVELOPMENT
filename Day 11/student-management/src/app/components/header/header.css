@@ -1,0 +1,43 @@
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem max(calc((100vw - 1120px) / 2), 1.25rem);
+  background: #10233f;
+  color: #fff;
+}
+
+.brand {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+nav a {
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.5rem;
+  color: #d7e5fa;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+  background: #294466;
+  color: #fff;
+}
+
+@media (max-width: 520px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

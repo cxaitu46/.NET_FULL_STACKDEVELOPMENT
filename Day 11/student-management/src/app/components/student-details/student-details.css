@@ -1,0 +1,85 @@
+.student-profile {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) 1fr;
+  gap: 2rem;
+  align-items: center;
+  max-width: 850px;
+  margin: 1.5rem auto;
+  padding: 1.5rem;
+  border: 1px solid #e1e8f0;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(16 35 63 / 7%);
+}
+
+img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 0.8rem;
+  object-fit: cover;
+}
+
+.eyebrow {
+  color: #1d5d9b;
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 0.5rem 0 1rem;
+  color: #10233f;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+dl {
+  margin-bottom: 1.5rem;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #e8edf3;
+}
+
+dt {
+  color: #64748b;
+}
+
+dd {
+  margin: 0;
+  color: #10233f;
+  font-weight: 650;
+}
+
+a {
+  color: #1769aa;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.not-found {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.not-found h1 {
+  color: #10233f;
+}
+
+.not-found p {
+  margin-bottom: 1.5rem;
+  color: #64748b;
+}
+
+@media (max-width: 640px) {
+  .student-profile {
+    grid-template-columns: 1fr;
+  }
+
+  .student-profile img {
+    max-height: 300px;
+  }
+}

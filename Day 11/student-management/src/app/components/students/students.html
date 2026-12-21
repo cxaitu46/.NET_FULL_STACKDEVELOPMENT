@@ -1,0 +1,30 @@
+<section>
+  <div class="heading">
+    <div>
+      <p class="eyebrow">OUR CAMPUS COMMUNITY</p>
+      <h1>Meet the students</h1>
+      <p class="description">Browse the directory or filter by department.</p>
+    </div>
+    <div class="filters" aria-label="Filter by department">
+      <a routerLink="/students" [class.selected]="!selectedDepartment()">All</a>
+      @for (department of departments; track department) {
+        <a
+          routerLink="/students"
+          [queryParams]="{ department: department }"
+          [class.selected]="selectedDepartment() === department"
+          >{{ department }}</a
+        >
+      }
+    </div>
+  </div>
+
+  @if (filteredStudents().length) {
+    <div class="student-grid">
+      @for (student of filteredStudents(); track student.id) {
+        <app-student-card [student]="student" />
+      }
+    </div>
+  } @else {
+    <p class="empty-state">No students found for this department.</p>
+  }
+</section>
