@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Information - CSS Selectors</title>
+  <style>
+    /* 1. Universal selector */
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px;
+      background-color: #f4f7fb;
+      color: #263238;
+    }
+
+    /* 2. Element selector */
+    p {
+      line-height: 1.6;
+      color: #46545f;
+    }
+
+    /* 3. ID selector */
+    #main-title {
+      text-align: center;
+      color: #17365d;
+    }
+
+    /* 4. Class selector */
+    .course-card {
+      background-color: white;
+      padding: 18px;
+      margin: 15px 0;
+      border: 1px solid #dce3eb;
+      border-radius: 10px;
+    }
+
+    /* 5. Grouping selector */
+    h1, h2 {
+      color: #1f618d;
+    }
+
+    /* 6. Descendant selector: every p inside a div */
+    .course-card p {
+      color: #34495e;
+    }
+
+    /* 7. Child selector: only direct p children of .course-card */
+    .course-card > p {
+      border-left: 3px solid #3498db;
+      padding-left: 10px;
+    }
+
+    /* 8. Adjacent sibling selector: first p immediately after h2 */
+    h2 + p {
+      font-weight: bold;
+    }
+
+    /* 9. General sibling selector: all p siblings after h2 */
+    h2 ~ p {
+      letter-spacing: 0.2px;
+    }
+
+    /* 10. Attribute selector */
+    input[type="text"] {
+      border: 2px solid #9fb3c8;
+      padding: 10px;
+      border-radius: 5px;
+      width: 100%;
+    }
+
+    /* 11. Pseudo-class selectors */
+    a:hover {
+      color: #e67e22;
+      text-decoration: underline;
+    }
+
+    input:focus {
+      outline: 3px solid rgba(52, 152, 219, 0.25);
+      border-color: #2980b9;
+    }
+
+    .course-list li:first-child {
+      color: #117864;
+      font-weight: bold;
+    }
+
+    .course-list li:last-child {
+      color: #922b21;
+    }
+
+    .course-list li:nth-child(2) {
+      background-color: #eaf2f8;
+    }
+
+    button:hover {
+      background-color: #154360;
+    }
+
+    /* 12. Pseudo-elements */
+    .description::first-letter {
+      font-size: 28px;
+      color: #c0392b;
+      font-weight: bold;
+    }
+
+    .intro::first-line {
+      color: #1f618d;
+      font-weight: bold;
+    }
+
+    .required-label::before {
+      content: "* ";
+      color: red;
+      font-weight: bold;
+    }
+
+    .course-card::after {
+      content: " | Course information";
+      color: #7f8c8d;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    form {
+      max-width: 500px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #dce3eb;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+    }
+
+    input[type="email"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #9fb3c8;
+      border-radius: 5px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 5px;
+      background-color: #2874a6;
+      color: white;
+      cursor: pointer;
+    }
+
+    .student-details {
+      background: #eaf2f8;
+      padding: 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="main-title">Course Information</h1>
+    <p class="intro">
+      Explore our popular computer science courses.
+      Choose a course and register using the form below.
+    </p>
+  </header>
+
+  <main>
+    <section class="course-card">
+      <h2>Full Stack Web Development</h2>
+      <p class="description">
+        Learn to build complete web applications using frontend and backend
+        technologies.
+      </p>
+      <p>Topics include HTML, CSS, JavaScript, React, Node.js and databases.</p>
+      <a href="https://developer.mozilla.org/" target="_blank" rel="noopener">Learn more about web technologies</a>
+    </section>
+
+    <section class="course-card">
+      <h2>Python Programming</h2>
+      <p class="description">
+        Learn programming fundamentals and solve problems using Python.
+      </p>
+      <p>Topics include variables, control statements, functions and OOP.</p>
+      <a href="https://www.python.org/doc/" target="_blank" rel="noopener">Python documentation</a>
+    </section>
+
+    <section class="course-card">
+      <h2>Database Management Systems</h2>
+      <p class="description">
+        Understand how data is stored, organized, queried and managed.
+      </p>
+      <p>Topics include SQL, normalization, transactions and relational models.</p>
+      <a href="https://www.mysql.com/" target="_blank" rel="noopener">Explore MySQL</a>
+    </section>
+
+    <section>
+      <h2>Available Courses</h2>
+      <ol class="course-list">
+        <li>HTML and CSS</li>
+        <li>Java Programming</li>
+        <li>Python Programming</li>
+        <li>Database Management Systems</li>
+      </ol>
+    </section>
+
+    <section class="student-details">
+      <h2>Student Details</h2>
+      <p><strong>Name:</strong> Chaitanya</p>
+      <p><strong>Department:</strong> Computer Science and Engineering</p>
+      <p><strong>Year:</strong> Fourth Year</p>
+    </section>
+
+    <section>
+      <h2>Course Registration</h2>
+      <form action="#" method="get">
+        <label class="required-label" for="student-name">Student Name</label>
+        <input type="text" id="student-name" name="student-name" placeholder="Enter your name">
+
+        <label class="required-label" for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email">
+
+        <label for="course">Select Course</label>
+        <select id="course" name="course">
+          <option>Full Stack Web Development</option>
+          <option>Python Programming</option>
+          <option>Database Management Systems</option>
+        </select>
+
+        <button type="submit">Register</button>
+        <button type="reset">Clear</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

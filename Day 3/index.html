@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chaitanya | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h2 class="logo">MyPortfolio</h2>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="themeBtn" aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+        <h1>Hello, I'm <span>Chaitanya</span></h1>
+        <h2>Computer Science Student</h2>
+        <p class="intro">I am passionate about web development, programming and learning new technologies.</p>
+        <a href="#contact" class="btn">Contact Me</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About Me</h2>
+      <p class="section-copy">I am a Computer Science student interested in software development and problem solving. I enjoy building applications and exploring modern technologies.</p>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>My Skills</h2>
+      <div class="skills-container">
+        <span class="skill">HTML</span><span class="skill">CSS</span>
+        <span class="skill">JavaScript</span><span class="skill">Java</span>
+        <span class="skill">Python</span><span class="skill">React.js</span>
+        <span class="skill">Node.js</span><span class="skill">MongoDB</span>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>My Projects</h2>
+      <div class="projects-container">
+        <article class="project-card">
+          <h3>Smart Hospital Booking</h3>
+          <p>An appointment booking application integrated with an AI phone agent.</p>
+        </article>
+        <article class="project-card">
+          <h3>EduNexus</h3>
+          <p>A student collaboration platform for learning and career development.</p>
+        </article>
+        <article class="project-card">
+          <h3>Nutrition Assistant</h3>
+          <p>A web application that helps users plan meals based on their goals.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <input type="text" placeholder="Your Name" aria-label="Your name" required>
+        <input type="email" placeholder="Your Email" aria-label="Your email" required>
+        <textarea placeholder="Your Message" aria-label="Your message" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+  </main>
+
+  <footer><p>© 2026 Chaitanya | All Rights Reserved</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

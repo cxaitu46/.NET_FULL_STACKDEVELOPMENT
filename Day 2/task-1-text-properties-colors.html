@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile - CSS Text Properties and Colors</title>
+  <style>
+    /* Basic page styling */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px;
+      background-color: #f2f6fc;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #263238;
+    }
+
+    .profile-card {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 30px;
+      background-color: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+    }
+
+    h1 {
+      color: navy;                 /* Color name */
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.20);
+    }
+
+    .subtitle {
+      color: #2874a6;              /* HEX */
+      font-size: 17px;
+      font-style: italic;
+      text-align: center;
+      word-spacing: 5px;
+    }
+
+    h2 {
+      color: rgb(30, 100, 160);    /* RGB */
+      border-bottom: 2px solid #d6eaf8;
+      padding-bottom: 7px;
+    }
+
+    .about {
+      background-color: rgba(52, 152, 219, 0.10); /* RGBA */
+      padding: 15px;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    .highlight {
+      color: hsl(145, 63%, 32%);    /* HSL */
+      font-weight: bold;
+    }
+
+    .courses {
+      background-color: hsla(45, 100%,  key%, 0.18); /* HSLA example is below */
+      background-color: hsla(45, 100%, 50%, 0.18);
+      padding: 15px 30px;
+      line-height: 1.9;
+    }
+
+    .contact {
+      background-color: #17202a;
+      color: #ffffff;
+      padding: 16px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .contact a {
+      color: #85c1e9;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      margin: 5px;
+      padding: 8px 12px;
+      background-color: #d5f5e3;
+      color: #196f3d;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .name {
+      text-decoration: underline;
+      text-decoration-color: #e67e22;
+      text-decoration-thickness: 2px;
+    }
+
+    footer {
+      margin-top: 22px;
+      color: #777;
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="profile-card">
+    <h1>Student Profile</h1>
+    <p class="subtitle">Learning Today • Leading Tomorrow</p>
+
+    <section>
+      <h2>Student Name</h2>
+      <p class="name"><strong>Chaitanya</strong></p>
+    </section>
+
+    <section>
+      <h2>About Student</h2>
+      <p class="about">
+        I am a Computer Science student interested in software development and
+        problem-solving. I enjoy learning new technologies and applying my
+        knowledge through practical projects. My goal is to improve my
+        technical skills and build useful applications.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <span class="skill-tag">HTML</span>
+      <span class="skill-tag">CSS</span>
+      <span class="skill-tag">Java</span>
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">SQL</span>
+    </section>
+
+    <section>
+      <h2>Courses</h2>
+      <ul class="courses">
+        <li>Web Technologies</li>
+        <li>Data Structures and Algorithms</li>
+        <li>Database Management Systems</li>
+        <li>Object-Oriented Programming</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contact Information</h2>
+      <div class="contact">
+        <p>Email: student@example.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn Profile</a></p>
+      </div>
+    </section>
+
+    <footer>CSS Fundamentals - Task 2: Text Properties and Color Values</footer>
+  </main>
+</body>
+</html>
